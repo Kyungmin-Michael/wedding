@@ -200,10 +200,11 @@
   .egg { position:relative; overflow:hidden; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none; }
   .egg-hole { position:absolute; left:21%; right:18.3%; top:4%; bottom:12%; overflow:hidden; pointer-events:none; }
   .polaroid .egg-sc { position:absolute; width:27%; right:-3%; bottom:1%; transform:translateX(108%) rotate(-16deg); transform-origin:50% 100%; transition:transform .55s cubic-bezier(.3,1.5,.5,1); }
-  .polaroid.on .egg:not(.out) .egg-sc { animation:eggHint 6s ease-in-out 2s infinite; }
+  .egg.tease:not(.out) .egg-sc { animation:eggHint 3.6s ease-in-out infinite; }
   .egg.out .egg-sc { transform:translateX(0) rotate(-16deg); }
   .egg.hop .egg-sc { animation:eggHop .4s ease; }
-  @keyframes eggHint { 0%,78%,100% { transform:translateX(108%) rotate(-16deg); } 84%,92% { transform:translateX(66%) rotate(-16deg); } }
+  @keyframes eggHint { 0%,30%,78%,100% { transform:translateX(108%) rotate(-16deg); } 8%,18% { transform:translateX(74%) rotate(-16deg); }
+    40% { transform:translateX(52%) rotate(-20deg); } 47% { transform:translateX(62%) rotate(-12deg); } 54% { transform:translateX(46%) rotate(-21deg); } 61% { transform:translateX(60%) rotate(-12deg); } 67% { transform:translateX(46%) rotate(-20deg); } }
   @keyframes eggHop { 40% { transform:translate(-4%,-8%) rotate(-22deg); } }
   .egg-say { position:absolute; right:27%; top:13%; background:#fff; border:2px solid #22241f; border-radius:13px; padding:6px 11px 5px; font:700 13px/1.45 'MaruBuri',serif; color:#22241f;
              text-align:center; white-space:nowrap; opacity:0; transform:scale(0); transform-origin:90% 100%; transition:transform .3s cubic-bezier(.3,1.6,.5,1) .15s, opacity .15s .15s; pointer-events:none; }
@@ -216,7 +217,7 @@
   .doodle .clv:not(.got) svg { filter:drop-shadow(0 0 .6px #1d6b2b) drop-shadow(0 0 .6px #1d6b2b); }
   @keyframes clvWig { 0%,76%,100% { transform:rotate(0); } 82%,94% { transform:rotate(-16deg) scale(1.12); } 88% { transform:rotate(16deg) scale(1.12); } }
   .clv.got svg { transform:scale(1.5) rotate(360deg); filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #dff08a); }
-  .strip .clv { left:auto; right:-7px; top:auto; bottom:-7px; transform:none; }
+  .strip .clv { left:85%; top:66%; }
   .prize { position:fixed; inset:0; z-index:80; background:rgba(30,40,22,.82); display:none; place-items:center; padding:24px; overflow:hidden; }
   .prize.on { display:grid; }
   .prize .card { position:relative; background:#fff; width:min(300px,82vw); padding:11px 11px 20px; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.35); animation:prizeIn .7s cubic-bezier(.3,1.4,.5,1); }
@@ -525,20 +526,17 @@ if (CONFIG.rsvpUrl) $('#rsvp').href = CONFIG.rsvpUrl; else $('#rsvp-sec').style.
 /* 이스터에그: 굴다리 사진을 누르면 허수아비가 빼꼼 */
 (function(){
   const egg = $('#egg'), say = $('#eggSay');
-  const lines = ['여기예요, 여기! 👋', '끝까지 봐 주셔서<br>감사합니다 💛', '그날 꼭 오셔서<br>맛있게 드시고 가세요 🍚', '쉿! 청첩장 곳곳에<br>네잎클로버 3개를 숨겼어요 🍀'];
-  let k = -1, timer = 0;
+  const lines = ['앗, 들켰네요! 👀', '끝까지 봐 주셔서<br>감사합니다 💛', '그날 꼭 오셔서<br>맛있게 드시고 가세요 🍚', '쉿! 청첩장 곳곳에<br>네잎클로버 3개를 숨겼어요 🍀'];
+  let k = -1;
   const poke = () => {
-    clearTimeout(timer);
     k++;
     if (k >= lines.length) { k = -1; egg.classList.remove('out'); return; }
     say.innerHTML = lines[k];
     egg.classList.add('out');
     if (k) { egg.classList.remove('hop'); void egg.offsetWidth; egg.classList.add('hop'); }
-    timer = setTimeout(poke, k === lines.length - 1 ? 5000 : 2600);   // 안 눌러도 저절로 다음 말
   };
-  // 사진이 보이면 바로 튀어나옴 (한 번만)
-  const eo = new IntersectionObserver(es => { if (es[0].isIntersecting) { eo.disconnect(); setTimeout(() => { if (k < 0) poke(); }, 500); } }, { threshold: .55 });
-  eo.observe(egg);
+  // 사진이 보이자마자 나올락 말락, 누르면 나옴
+  new IntersectionObserver(es => egg.classList.toggle('tease', es[0].isIntersecting), { threshold: .35 }).observe(egg);
   egg.addEventListener('click', poke);
   egg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
 })();
@@ -547,8 +545,8 @@ if (CONFIG.rsvpUrl) $('#rsvp').href = CONFIG.rsvpUrl; else $('#rsvp-sec').style.
 (function(){
   const PRIZE = { photo: 'img/n4.webp', text: '<b>행운을 부르는 잎사귀 춤 🌿</b><br>찾아 주셔서 감사합니다.<br>좋은 일만 가득하세요!' };
   const leaf = c => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="${c}">` + [0,90,180,270].map(r => `<path transform="rotate(${r} 12 12)" d="M12 12C8.5 9.5 6.6 6.6 8.2 4.4 9.6 2.6 11.6 3.6 12 5.2 12.4 3.6 14.4 2.6 15.8 4.4 17.4 6.6 15.5 9.5 12 12z"/>`).join('') + `</g><path d="M12 12c1 4 2.6 7 5 9.4" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/></svg>`;
-  // 필름 맨 끝 구멍 줄에 하나
-  const f = document.createElement('button'); f.className = 'clv'; f.dataset.c = ''; f.setAttribute('aria-label', '네잎클로버'); $('#strip').appendChild(f);
+  // 필름 첫 번째 사진 풀숲에 하나
+  const f = document.createElement('button'); f.className = 'clv'; f.dataset.c = ''; f.setAttribute('aria-label', '네잎클로버'); $('#strip .fr').appendChild(f);
   const all = [...document.querySelectorAll('.clv')], box = $('#prize');
   const colors = { strip: '#a5e06a', egg: '#9be052', doodle: '#8bd42f' };
   const colorOf = el => el.closest('.strip') ? colors.strip : el.closest('.egg') ? colors.egg : colors.doodle;
