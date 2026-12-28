@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 기둥 -->
+  <path d="M80 96 L81 238" stroke="#7a5230" stroke-width="7" fill="none"/>
+  <!-- 팔 막대 -->
+  <path d="M14 112 C50 109 110 110 147 113" stroke="#7a5230" stroke-width="6" fill="none"/>
+  <!-- 손 지푸라기 -->
+  <g stroke="#d9b45a" stroke-width="2.4" fill="none">
+    <path d="M16 110 l-12 -8 M16 112 l-14 0 M16 114 l-12 9 M17 116 l-6 12"/>
+    <path d="M145 110 l12 -8 M145 112 l14 1 M145 114 l11 9 M144 116 l6 12"/>
+  </g>
+  <!-- 셔츠 -->
+  <path d="M40 104 C56 98 104 98 120 104 L124 124 L104 126 L106 176 C92 180 68 180 54 176 L57 126 L36 124 Z"
+        fill="#6f9fd8" stroke="#22241f" stroke-width="2.6"/>
+  <g stroke="#3f6fb0" stroke-width="1.6" opacity=".8">
+    <path d="M66 102 L64 178 M94 102 L96 178 M57 140 L104 140 M56 158 L105 158"/>
+  </g>
+  <!-- 기운 천 조각 -->
+  <rect x="86" y="146" width="13" height="12" fill="#e8c35a" stroke="#22241f" stroke-width="1.8" transform="rotate(-8 92 152)"/>
+  <path d="M88 149 l2 2 M95 147 l2 2 M90 156 l2 2" stroke="#22241f" stroke-width="1.2"/>
+  <!-- 허리 끈 + 아래 지푸라기 -->
+  <g stroke="#d9b45a" stroke-width="2.4" fill="none">
+    <path d="M60 178 l-4 14 M68 180 l-1 15 M78 180 l0 16 M88 180 l2 14 M98 178 l4 13"/>
+  </g>
+  <path d="M55 174 C70 178 92 178 106 174" stroke="#b5462b" stroke-width="3" fill="none"/>
+  <!-- 얼굴 (자루) -->
+  <path d="M58 70 C56 50 66 40 80 40 C96 40 105 50 103 70 C102 88 94 98 80 98 C66 98 59 88 58 70 Z"
+        fill="#efdfb8" stroke="#22241f" stroke-width="2.6"/>
+  <path d="M68 96 C74 101 87 101 93 96" stroke="#b5462b" stroke-width="3" fill="none"/>
+  <!-- 눈 (바느질 X) / 볼 / 입 -->
+  <path d="M66 70 C68 63 75 63 77 70 M84 70 C86 63 93 63 95 70" stroke="#22241f" stroke-width="2.6" fill="none"/>
+  <circle cx="66" cy="80" r="4.5" fill="#f2a08c" opacity=".8"/><circle cx="95" cy="80" r="4.5" fill="#f2a08c" opacity=".8"/>
+  <path d="M71 81 C76 88 85 88 90 81" stroke="#22241f" stroke-width="2.4" fill="none"/>
+  <path d="M73 84 l1 3 M79 86 l0 3 M85 85 l-1 3" stroke="#22241f" stroke-width="1.2"/>
+  <!-- 밀짚모자 -->
+  <path d="M38 50 C52 40 108 40 124 50 C112 56 50 56 38 50 Z" fill="#e7c766" stroke="#22241f" stroke-width="2.6"/>
+  <path d="M58 46 C58 26 66 18 81 18 C96 18 104 26 103 46" fill="#e7c766" stroke="#22241f" stroke-width="2.6"/>
+  <path d="M58 40 C70 44 92 44 103 40" stroke="#b5462b" stroke-width="4" fill="none"/>
+  <g stroke="#b8952f" stroke-width="1.3"><path d="M66 26 l-2 10 M76 21 l-1 12 M88 21 l1 12 M97 27 l2 9"/></g>
+  <!-- 꽃 한 송이 (결혼) -->
+  <circle cx="104" cy="42" r="4" fill="#fff" stroke="#22241f" stroke-width="1.4"/><circle cx="104" cy="42" r="1.6" fill="#e8c35a"/>
+</svg>
