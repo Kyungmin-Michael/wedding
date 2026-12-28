@@ -525,15 +525,20 @@ if (CONFIG.rsvpUrl) $('#rsvp').href = CONFIG.rsvpUrl; else $('#rsvp-sec').style.
 /* 이스터에그: 굴다리 사진을 누르면 허수아비가 빼꼼 */
 (function(){
   const egg = $('#egg'), say = $('#eggSay');
-  const lines = ['앗, 들켰네요! 👀', '끝까지 봐 주셔서<br>감사합니다 💛', '그날 꼭 오셔서<br>맛있게 드시고 가세요 🍚', '이건 비밀인데요…<br>네잎클로버 3개를 숨겼어요 🍀'];
-  let k = -1;
+  const lines = ['여기예요, 여기! 👋', '끝까지 봐 주셔서<br>감사합니다 💛', '그날 꼭 오셔서<br>맛있게 드시고 가세요 🍚', '쉿! 청첩장 곳곳에<br>네잎클로버 3개를 숨겼어요 🍀'];
+  let k = -1, timer = 0;
   const poke = () => {
+    clearTimeout(timer);
     k++;
     if (k >= lines.length) { k = -1; egg.classList.remove('out'); return; }
     say.innerHTML = lines[k];
     egg.classList.add('out');
     if (k) { egg.classList.remove('hop'); void egg.offsetWidth; egg.classList.add('hop'); }
+    timer = setTimeout(poke, k === lines.length - 1 ? 5000 : 2600);   // 안 눌러도 저절로 다음 말
   };
+  // 사진이 보이면 바로 튀어나옴 (한 번만)
+  const eo = new IntersectionObserver(es => { if (es[0].isIntersecting) { eo.disconnect(); setTimeout(() => { if (k < 0) poke(); }, 500); } }, { threshold: .55 });
+  eo.observe(egg);
   egg.addEventListener('click', poke);
   egg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
 })();
