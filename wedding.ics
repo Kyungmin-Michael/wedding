@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kyungmin-yejin//wedding//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kyungmin-yejin-20270417@kyungmin-michael.github.io
+DTSTAMP:20261228T000000Z
+DTSTART:20270417T040000Z
+DTEND:20270417T050000Z
+SUMMARY:경민 ♥ 예진 혼배미사
+LOCATION:천주교 답동주교좌성당 (인천광역시 제물포구 우현로50번길 2)
+DESCRIPTION:모바일 청첩장 https://kyungmin-michael.github.io/wedding/ \n주차: 인천기독병원 주차장
+URL:https://kyungmin-michael.github.io/wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:내일 경민 ♥ 예진 혼배미사
+END:VALARM
+END:VEVENT
+END:VCALENDAR
