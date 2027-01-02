@@ -280,6 +280,15 @@
   .thanks { font-size: 26px; font-weight: 700; }
   .info p, .check li { font-size: 14.5px; } .acc .line p { font-size: 14px; }
   p.muted.sans { font-size: 13.5px !important; }
+
+  /* 배경음악 버튼: 눌러야 나옴 */
+  .bgm { position:fixed; top:calc(14px + env(safe-area-inset-top)); right:max(14px, calc(50% - 216px)); z-index:40; height:42px; min-width:42px; padding:0 14px; border:2px solid #22241f; border-radius:999px;
+         background:#dff08a; color:#22241f; font:700 13px/1 'MaruBuri',serif; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; box-shadow:0 3px 0 rgba(34,36,31,.25); -webkit-tap-highlight-color:transparent; }
+  .bgm .n { font-size:17px; line-height:1; } .bgm.mini { padding:0; width:36px; min-width:36px; height:36px; top:calc(8px + env(safe-area-inset-top)); right:max(6px, calc(50% - 224px)); } .bgm.mini .t { display:none; }
+  .bgm.on .n { animation: bgmn 1.1s ease-in-out infinite; } @keyframes bgmn { 0%,100% { transform:rotate(-10deg); } 50% { transform:rotate(12deg) translateY(-2px); } }
+  .bgm:not(.on).mini .n { opacity:.55; } .bgm:focus-visible { outline:3px solid #f0661c; outline-offset:2px; }
+  .credit { margin-top:34px; font-size:10.5px; line-height:1.7; color:var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .bgm.on .n { animation:none; } }
 </style>
 </head>
 <body>
@@ -403,10 +412,14 @@
     <div class="polaroid reveal"><div class="egg" id="egg" role="button" tabindex="0" aria-label="굴다리 사진"><img src="img/p6.webp?v=2" onerror="this.onerror=null;this.src='img/p6.webp'" alt="터널 밖을 함께 걷는 두 사람"><div class="egg-hole"><img class="egg-sc" src="img/scarecrow.svg" alt=""></div><button class="clv" data-c style="left:26%;top:68%" aria-label="네잎클로버"></button><div class="egg-say" id="eggSay" aria-live="polite"></div></div><div class="cap">see you there ;)</div></div>
     <div class="thanks reveal">Thank you<span class="cursor"></span></div>
     <div class="btns reveal"><button class="btn lime" id="share">링크 공유하기</button></div>
+    <p class="credit sans">♪ 평화를 주옵소서 (가톨릭성가 44번, P. P. Bilhorn 작곡)<br>피아노 음원 Salamander Grand Piano, Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 3.0</a></p>
   </section>
 </div>
 
 <div class="lightbox" id="lightbox"><img alt=""><button class="x" aria-label="닫기">×</button><button class="prev" aria-label="이전">‹</button><button class="next" aria-label="다음">›</button></div>
+<button class="bgm" id="bgm" aria-pressed="false" aria-label="배경음악 켜기"><span class="n" aria-hidden="true">♪</span><span class="t">음악 켜기</span></button>
+<audio id="bgmA" src="audio/peace.mp3?v=3" loop preload="none"></audio>
+
 <div class="toast" id="toast"></div>
 
 <div class="prize" id="prize" role="dialog" aria-modal="true" aria-label="숨은 사진"><div class="gift"><div class="gsay">우와, 다 찾으셨네요! 👏<br><b>선물을 준비했어요</b></div><img class="gsc" src="img/scarecrow.svg" alt="축하하는 허수아비"><button class="env" id="env" aria-label="봉투 열기"><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="2" y="2" width="116" height="80" rx="5" fill="#fffdf3" stroke="#22241f" stroke-width="3"/><path d="M4 80L48 42M116 80L72 42" stroke="#22241f" stroke-width="2.4" fill="none"/><path class="flap" d="M3 4L60 50L117 4Z" fill="#dff08a" stroke="#22241f" stroke-width="3" stroke-linejoin="round"/><path d="M60 50c-9-6-12-12-7-16 3-2 6 0 7 3 1-3 4-5 7-3 5 4 2 10-7 16z" fill="#e2582f" stroke="#22241f" stroke-width="2"/></svg><span>톡! 열어 보세요</span></button></div><div class="card"><button class="x" aria-label="닫기">✕</button><div class="dev"><img class="ph" alt="잎사귀를 머리에 올리고 기우뚱 선 두 사람"></div><p></p></div></div>
@@ -591,6 +604,20 @@ if (CONFIG.rsvpUrl) $('#rsvp').href = CONFIG.rsvpUrl; else $('#rsvp-sec').style.
   });
   box.addEventListener('click', e => { if (e.target === box || e.target.closest('.x')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* 배경음악: 눌러야 켜지고, 화면을 떠나면 멈췄다가 돌아오면 이어짐 */
+(function(){
+  const b = $('#bgm'), a = $('#bgmA'); let want = false;
+  const show = on => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기'); };
+  const mini = () => b.classList.add('mini');
+  const start = () => a.play().then(() => show(true)).catch(() => { want = false; show(false); });
+  a.volume = .7;
+  b.addEventListener('click', () => { mini(); want = !want; if (want) start(); else { a.pause(); show(false); } });
+  a.addEventListener('pause', () => show(false)); a.addEventListener('playing', () => show(true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (want) start(); });
+  window.addEventListener('pagehide', () => a.pause());
+  addEventListener('scroll', function f(){ if (scrollY > innerHeight * .8) { mini(); removeEventListener('scroll', f); } }, { passive: true });
 })();
 
 $('#share').onclick = async () => {
